@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envira — In vivo CAR-T therapy using novel viral vectors</title>
+<meta name="description" content="Envira is developing in vivo CAR-T therapies. Our platform reprograms native T cells directly in the body, turning complex cellular engineering into a single off-the-shelf vial.">
+<meta property="og:title" content="Envira — Unleashing cellular intelligence, in vivo.">
+<meta property="og:description" content="A next-generation in vivo T-cell engineering platform for autoimmune and inflammatory disease.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./assets/envira-logo.png">
+<link rel="icon" href="./assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon-64.png">
+<link rel="apple-touch-icon" href="./assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================================
+   ENVIRA — DESIGN TOKENS
+   This :root block is the whole design system. Transcribe these values into
+   Wix Site Design → Colors / Text Themes and the rebuild will match exactly.
+   ========================================================================= */
+:root{
+  /* --- Brand core (sampled from the Envira logo) --- */
+  --navy:            #131E3C;   /* logo navy — wordmark + knot mark */
+  --green-brand:     #57B63E;   /* logo green — DECORATIVE marks only (rules,
+                                   never text, never a text background: it is
+                                   too light to carry white type at AA) */
+  --green-cta:       #388524;   /* same hue, darkened — CTA fill, AA with white */
+  --green-cta-hover: #327520;
+
+  /* --- Pastel green scale: the site's main colour --- */
+  --green-50:        #F4FAF6;   /* page background */
+  --green-100:       #EAF5EE;   /* alternating section wash */
+  --green-200:       #D9EDE1;   /* card borders, hairlines */
+  --green-300:       #A8D8BE;   /* PRIMARY pastel green — glows, fills, bars */
+  --green-400:       #7BC49E;   /* hover / decorative fills */
+  --green-500:       #43926A;   /* focus rings + pipeline bar — meets 3:1 for UI */
+  --green-600:       #377A26;   /* logo green pushed dark enough to be AA text */
+  --green-700:       #2C6B4A;   /* deep end of the pipeline bar gradient */
+
+  /* --- Dark surfaces (hero, footer) --- */
+  --ink:             #0E1A31;   /* deepest navy — hero + footer background */
+  --ink-raised:      #16233F;   /* raised panels on dark */
+  --ink-line:        #23324F;   /* hairlines on dark */
+
+  /* --- Text --- */
+  --text:            #14203A;   /* body + headings on light */
+  --text-muted:      #47576F;   /* secondary copy on light (AA on all lights) */
+  --text-on-dark:    #EFF5F1;   /* body on dark */
+  --text-on-dark-mut:#A9BCCE;   /* secondary copy on dark */
+
+  --paper:           #FFFFFF;
+
+  /* --- Type --- */
+  --font-display: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body:    "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* --- Rhythm --- */
+  --section-y: clamp(72px, 10vw, 136px);
+  --gutter:    clamp(20px, 5vw, 56px);
+  --maxw:      1180px;
+  --radius:    14px;
+  --radius-lg: 22px;
+
+  --shadow-sm: 0 1px 2px rgba(14,26,49,.05), 0 6px 18px rgba(14,26,49,.05);
+  --shadow-md: 0 2px 4px rgba(14,26,49,.06), 0 18px 44px rgba(14,26,49,.09);
+}
+
+/* ========================= BASE ========================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--green-50); color:var(--text);
+  font-family:var(--font-body); font-size:clamp(16.5px,1.05vw,18px);
+  line-height:1.68; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4,.ui{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;line-height:1.12;margin:0}
+p{margin:0 0 1.15em}
+p:last-child{margin-bottom:0}
+
+/* Visible keyboard focus everywhere (3:1 against both light and dark surfaces) */
+:focus-visible{outline:3px solid var(--green-600);outline-offset:3px;border-radius:4px}
+.section--dark :focus-visible,.hero :focus-visible,.ftr :focus-visible{outline-color:var(--green-300)}
+
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.section{padding-block:var(--section-y)}
+.section--wash{background:var(--green-100)}
+.section--dark{background:var(--ink);color:var(--text-on-dark)}
+
+/* Eyebrow label: tiny caps + a short brand-green rule. The green rule is one
+   of only two places the saturated brand green appears outside buttons. */
+.eyebrow{
+  font-family:var(--font-display);font-size:12.5px;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--green-600);
+  display:flex;align-items:center;gap:12px;margin:0 0 20px
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--green-brand);flex:none}
+.section--dark .eyebrow{color:var(--green-300)}
+
+.h2{font-size:clamp(28px,3.7vw,46px)}
+.h3{font-size:clamp(19px,1.55vw,22px);letter-spacing:-.01em}
+.lede{font-size:clamp(18px,1.35vw,21px);line-height:1.62;color:var(--text-muted);max-width:62ch}
+.section--dark .lede{color:var(--text-on-dark-mut)}
+
+/* ========================= BUTTONS ========================= */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--font-display);font-size:15px;font-weight:600;letter-spacing:-.005em;
+  padding:14px 26px;border-radius:999px;border:1.5px solid transparent;
+  text-decoration:none;cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease
+}
+.btn--primary{background:var(--green-cta);color:#fff}
+.btn--primary:hover{background:var(--green-cta-hover);transform:translateY(-1px)}
+.btn--ghost{background:transparent;color:var(--text-on-dark);border-color:var(--ink-line)}
+.btn--ghost:hover{border-color:var(--green-300);transform:translateY(-1px)}
+.btn--outline{background:transparent;color:var(--text);border-color:var(--green-200)}
+.btn--outline:hover{border-color:var(--green-400)}
+
+/* ========================= HEADER ========================= */
+/* [WIX: Header — transparent over hero, solid white once scrolled] */
+.hdr{position:fixed;inset:0 0 auto;z-index:100;transition:background .3s ease,box-shadow .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
+.hdr__logo{display:block;line-height:0}
+.hdr__logo img{height:34px;width:auto;transition:opacity .25s ease}
+.hdr__logo .lg-colour{display:none}
+.hdr.is-stuck{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom-color:var(--green-200);box-shadow:0 1px 20px rgba(14,26,49,.05)}
+.hdr.is-stuck .lg-white{display:none}
+.hdr.is-stuck .lg-colour{display:block}
+
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{
+  font-family:var(--font-display);font-size:14.5px;font-weight:500;letter-spacing:-.005em;
+  text-decoration:none;color:var(--text-on-dark);opacity:.85;transition:opacity .2s ease,color .2s ease
+}
+.nav a:hover{opacity:1}
+.hdr.is-stuck .nav a{color:var(--text)}
+.nav .btn{padding:11px 20px;font-size:14px}
+.hdr .nav .btn--ghost{color:var(--text-on-dark);border-color:rgba(255,255,255,.28)}
+.hdr.is-stuck .nav .btn--ghost{color:var(--text);border-color:var(--green-200)}
+
+.burger{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:10px}
+.burger span{display:block;height:2px;background:var(--text-on-dark);margin:5px 0;transition:background .25s ease,transform .25s ease,opacity .25s ease}
+.hdr.is-stuck .burger span{background:var(--text)}
+.hdr.is-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hdr.is-open .burger span:nth-child(2){opacity:0}
+.hdr.is-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Real mobile drawer, not a hidden desktop nav */
+.mnav{display:none;background:var(--paper);border-top:1px solid var(--green-200)}
+.mnav ul{list-style:none;margin:0;padding:8px var(--gutter) 22px}
+.mnav a{display:block;padding:14px 0;font-family:var(--font-display);font-size:17px;font-weight:500;text-decoration:none;color:var(--text);border-bottom:1px solid var(--green-100)}
+.mnav .btn{margin-top:18px;width:100%}
+.hdr.is-open .mnav{display:block}
+.hdr.is-open{background:var(--paper)}
+.hdr.is-open .lg-white{display:none}
+.hdr.is-open .lg-colour{display:block}
+.hdr.is-open .burger span{background:var(--text)}
+
+/* ========================= HERO ========================= */
+/* [WIX: Section 1 — full-width strip, dark background + right-aligned PNG] */
+.hero{position:relative;background:var(--ink);color:var(--text-on-dark);overflow:hidden;isolation:isolate}
+.hero::before{ /* pastel green glow — the primary colour, used as light */
+  content:"";position:absolute;z-index:-2;width:120vmax;height:120vmax;right:-40vmax;top:-45vmax;
+  background:radial-gradient(circle, rgba(168,216,190,.30) 0%, rgba(168,216,190,.10) 34%, rgba(168,216,190,0) 62%);
+  pointer-events:none
+}
+.hero__art{
+  position:absolute;z-index:-1;right:-6%;top:50%;transform:translateY(-50%);
+  width:min(60vw,780px);opacity:.60;
+  -webkit-mask-image:linear-gradient(100deg,transparent 4%,#000 42%);
+          mask-image:linear-gradient(100deg,transparent 4%,#000 42%);
+  pointer-events:none
+}
+.hero__in{padding-block:clamp(132px,17vw,196px) clamp(84px,11vw,132px);position:relative}
+.hero h1{
+  font-size:clamp(38px,5.9vw,76px);line-height:1.03;letter-spacing:-.035em;
+  max-width:15ch;font-weight:600
+}
+.hero h1 em{font-style:normal;color:var(--green-300)}
+.hero .lede{margin-top:26px;max-width:56ch}
+.hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.hero__tag{
+  font-family:var(--font-display);font-size:12.5px;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--green-300);margin:0 0 22px
+}
+
+/* Hero stat strip (qualitative — no invented numbers) */
+.hero__strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border-top:1px solid var(--ink-line);margin-top:clamp(56px,7vw,86px)
+}
+.hero__strip div{padding:26px 26px 4px 0;border-right:1px solid var(--ink-line)}
+.hero__strip div:last-child{border-right:0}
+.hero__strip b{display:block;font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text-on-dark);letter-spacing:-.01em}
+.hero__strip span{display:block;font-size:14.5px;color:var(--text-on-dark-mut);margin-top:5px;line-height:1.45}
+
+/* ========================= GENERIC LAYOUT ========================= */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(38px,4.5vw,56px)}
+.card{
+  background:var(--paper);border:1px solid var(--green-200);border-radius:var(--radius);
+  padding:clamp(24px,2.4vw,32px);box-shadow:var(--shadow-sm);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--green-300)}
+.card__num{
+  font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.1em;
+  color:var(--green-600);display:block;margin-bottom:14px
+}
+.card h3{margin-bottom:11px}
+.card p{font-size:16px;color:var(--text-muted);margin:0}
+
+/* ========================= PROBLEM (numbered list) ========================= */
+.probs{list-style:none;margin:clamp(36px,4vw,52px) 0 0;padding:0;display:grid;gap:0}
+.probs li{display:grid;grid-template-columns:64px 1fr;gap:clamp(16px,2vw,32px);padding:26px 0;border-top:1px solid var(--ink-line)}
+.probs li:last-child{border-bottom:1px solid var(--ink-line)}
+.probs .n{font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--green-300);padding-top:4px}
+.probs h3{margin-bottom:8px;color:var(--text-on-dark);font-size:20px}
+.probs p{color:var(--text-on-dark-mut);font-size:16.5px;margin:0;max-width:70ch}
+
+/* ========================= APPROACH STRIP ========================= */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(38px,4.5vw,54px);counter-reset:step}
+.flow__item{position:relative;background:var(--paper);border:1px solid var(--green-200);border-radius:var(--radius);padding:26px 24px}
+.flow__item::after{
+  content:"";position:absolute;right:-11px;top:50%;width:14px;height:2px;background:var(--green-300);z-index:2
+}
+.flow__item:last-child::after{display:none}
+.flow__ico{width:38px;height:38px;margin-bottom:16px;color:var(--green-600)}
+.flow__item h3{font-size:17px;margin-bottom:8px}
+.flow__item p{font-size:15.5px;color:var(--text-muted);margin:0}
+
+/* ========================= PIPELINE ========================= */
+.pipe{margin-top:clamp(38px,4.5vw,54px);border:1px solid var(--green-200);border-radius:var(--radius-lg);background:var(--paper);overflow:hidden;box-shadow:var(--shadow-sm)}
+.pipe__head,.pipe__row{display:grid;grid-template-columns:1.55fr 1fr 2.6fr;gap:0;align-items:center}
+.pipe__head{background:var(--green-100);border-bottom:1px solid var(--green-200)}
+.pipe__head > *{padding:16px 24px;font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--text-muted)}
+.pipe__row{border-bottom:1px solid var(--green-100)}
+.pipe__row:last-child{border-bottom:0}
+.pipe__row > *{padding:26px 24px}
+.pipe__prog{font-family:var(--font-display);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.pipe__prog small{display:block;font-family:var(--font-body);font-weight:400;font-size:15px;color:var(--text-muted);letter-spacing:0;margin-top:5px}
+.pipe__ind{font-family:var(--font-display);font-size:14.5px;font-weight:500;color:var(--text-muted)}
+
+.track{position:relative}
+.track__stages{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:9px}
+.track__stages span{text-align:center}
+.track__bar{position:relative;height:12px;border-radius:999px;background:var(--green-100);border:1px solid var(--green-200);overflow:hidden}
+.track__fill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--green-700),var(--green-500));width:0;transition:width 1.2s cubic-bezier(.2,.7,.25,1)}
+.is-visible .track__fill{width:var(--to)}
+.track__ticks{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);pointer-events:none}
+.track__ticks i{border-right:1px solid var(--green-200)}
+.track__ticks i:last-child{border-right:0}
+
+.pipe__note{margin-top:20px;font-size:15px;color:var(--text-muted);max-width:78ch}
+
+/* ========================= COMPANY ========================= */
+.company{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.company__panel{background:var(--ink);color:var(--text-on-dark);border-radius:var(--radius-lg);padding:clamp(30px,3.4vw,44px)}
+.company__panel .k{font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-300);margin-bottom:14px}
+.company__panel p{color:var(--text-on-dark-mut);font-size:16.5px}
+
+/* ========================= CONTACT ========================= */
+/* [WIX: Section 7 — replace <form> with the native Wix Form widget] */
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(34px,5vw,76px);align-items:start}
+.field{margin-bottom:18px}
+.field span{display:block;font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--text);margin-bottom:7px}
+.field input,.field textarea,.field select{
+  width:100%;font-family:var(--font-body);font-size:16.5px;color:var(--text);
+  background:var(--paper);border:1px solid var(--green-200);border-radius:10px;
+  padding:13px 15px;transition:border-color .2s ease,box-shadow .2s ease
+}
+.field textarea{min-height:132px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{
+  outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(67,146,106,.28)
+}
+.contact__aside a{color:var(--green-600);text-decoration-thickness:1px;text-underline-offset:3px}
+.contact__mail{
+  display:block;font-family:var(--font-display);font-size:clamp(17px,1.6vw,20px);font-weight:600;
+  letter-spacing:-.015em;color:var(--text);text-decoration:none;margin-top:8px;
+  border-bottom:2px solid var(--green-300);padding-bottom:3px;width:fit-content
+}
+.contact__mail:hover{border-bottom-color:var(--green-brand)}
+.formnote{font-size:14px;color:var(--text-muted);margin-top:14px}
+
+/* ========================= FOOTER ========================= */
+.ftr{background:var(--ink);color:var(--text-on-dark-mut);padding-block:clamp(48px,6vw,72px) 34px}
+.ftr__top{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start;padding-bottom:34px;border-bottom:1px solid var(--ink-line)}
+.ftr img{height:32px;width:auto}
+.ftr__nav{display:flex;flex-wrap:wrap;gap:26px}
+.ftr__nav a{font-family:var(--font-display);font-size:14.5px;font-weight:500;text-decoration:none;color:var(--text-on-dark-mut)}
+.ftr__nav a:hover{color:var(--text-on-dark)}
+.ftr__legal{margin-top:28px;font-size:13.5px;line-height:1.6;max-width:88ch}
+.ftr__legal p{margin-bottom:.7em}
+.ftr__meta{margin-top:22px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 22px}
+
+/* ========================= MOTION ========================= */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.25,1)}
+.reveal.is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .track__fill{transition:none;width:var(--to)}
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+
+/* ========================= RESPONSIVE ========================= */
+@media (max-width:940px){
+  .nav{display:none}
+  .burger{display:block}
+  .cards{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow__item::after{display:none}
+  .grid-2,.company,.contact{grid-template-columns:1fr}
+  .hero__strip{grid-template-columns:1fr 1fr}
+  .hero__strip div{border-right:0;border-bottom:1px solid var(--ink-line);padding-right:0;padding-bottom:20px}
+  .hero__strip div:nth-child(odd){padding-right:22px}
+  .hero__art{opacity:.16;right:-24%;width:130%}
+  .pipe__head{display:none}
+  .pipe__row{grid-template-columns:1fr;gap:0}
+  .pipe__row > *{padding:20px 22px}
+  .pipe__row .track{padding-top:0}
+}
+@media (max-width:560px){
+  .flow{grid-template-columns:1fr}
+  .hero__strip{grid-template-columns:1fr}
+  .track__stages{font-size:9.5px;letter-spacing:.04em}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     [WIX: Header] Fixed header. Logo swaps white → colour on scroll.
+     ============================================================ -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="hdr__logo" href="#top" aria-label="Envira — home">
+      <img class="lg-white"  src="./assets/envira-logo-white.png" alt="Envira">
+      <img class="lg-colour" src="./assets/envira-logo.png"       alt="Envira">
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#challenge">The Challenge</a>
+      <a href="#platform">Platform</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#company">Company</a>
+      <a class="btn btn--ghost" href="#contact">Contact us</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mnav" id="mnav">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#challenge">The Challenge</a></li>
+      <li><a href="#platform">Platform</a></li>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#company">Company</a></li>
+      <li><a class="btn btn--primary" href="#contact">Contact us</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============================================================
+     [WIX: Section 1 — Hero] Full-width strip, background colour #0E1A31,
+     right-anchored transparent PNG at 60% opacity, 4-column text strip below.
+     ============================================================ -->
+<section class="hero">
+  <img class="hero__art" src="./assets/hero-cells.png" alt="" aria-hidden="true">
+  <div class="wrap hero__in">
+    <p class="hero__tag">In vivo CAR-T therapy · Novel viral vectors</p>
+    <h1>Unleashing cellular intelligence, <em>in vivo.</em></h1>
+    <p class="lede">
+      Envira reprograms a patient's own T cells inside the body — turning what is
+      today a months-long manufacturing exercise into a single, off-the-shelf vial.
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="#contact">Contact us</a>
+      <a class="btn btn--ghost" href="#platform">Explore the platform</a>
+    </div>
+
+    <div class="hero__strip">
+      <div><b>Vial to vein</b><span>No apheresis, no ex vivo cell processing, no wait.</span></div>
+      <div><b>Single infusion</b><span>Designed as a one-time administration, not chronic dosing.</span></div>
+      <div><b>No lymphodepletion</b><span>Engineered to work without pre-conditioning chemotherapy.</span></div>
+      <div><b>Off the shelf</b><span>A vialled product, not a per-patient batch.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     [WIX: Section 2 — About] Two-column: heading left, prose right.
+     Background #F4FAF6.
+     ============================================================ -->
+<section class="section" id="about">
+  <div class="wrap grid-2 reveal">
+    <div>
+      <p class="eyebrow">About Envira</p>
+      <h2 class="h2">Leading the next evolution of living therapeutics.</h2>
+    </div>
+    <div>
+      <p class="lede">
+        By pairing precision viral vector engineering with dual-targeting genetic
+        constructs, our platform reprograms native T cells <em>in vivo</em> with
+        high-fidelity targeting.
+      </p>
+      <p>
+        Envira turns complex cellular engineering into a simple, off-the-shelf vial.
+        By eliminating complex manufacturing, extended delivery delays and toxic
+        pre-conditioning regimens, we are working toward an unprecedented
+        &ldquo;vial-to-vein&rdquo; approach — one that could democratise access to
+        single-infusion therapies across broad, high-unmet-need autoimmune and
+        inflammatory diseases.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     [WIX: Section 3 — The Challenge] Dark strip #0E1A31, numbered list with
+     1px top borders in #23324F.
+     ============================================================ -->
+<section class="section section--dark" id="challenge">
+  <div class="wrap reveal">
+    <p class="eyebrow">The challenge</p>
+    <h2 class="h2" style="max-width:20ch">Cell therapy works. Getting it to patients does not.</h2>
+    <p class="lede" style="margin-top:22px">
+      Engineered T-cell therapy is one of the most consequential advances in modern
+      medicine. Its reach is limited less by biology than by logistics.
+    </p>
+
+    <ol class="probs">
+      <li>
+        <span class="n" aria-hidden="true">01</span>
+        <div>
+          <h3>Manufacturing is bespoke, per patient</h3>
+          <p>Cells are collected, shipped, engineered and expanded one patient at a time. Every dose is its own production run, and every production run is a point of failure.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">02</span>
+        <div>
+          <h3>The infrastructure burden is enormous</h3>
+          <p>Specialised GMP facilities, highly skilled personnel and long capital timelines confine treatment to a small number of centres — and to the patients who can reach them.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">03</span>
+        <div>
+          <h3>Patients wait, and are conditioned first</h3>
+          <p>Extended vein-to-vein times delay treatment, and lymphodepleting chemotherapy adds toxicity before the therapy has even been given.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">04</span>
+        <div>
+          <h3>Cost keeps the field narrow</h3>
+          <p>The economics of individualised &ldquo;living drugs&rdquo; are difficult to reconcile with the scale of autoimmune and inflammatory disease, where patient populations are orders of magnitude larger than in oncology.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     [WIX: Section 4 — Approach at a glance] 4 equal cards, white fill,
+     1px #D9EDE1 border, radius 14, connected by 14×2px #A8D8BE rules.
+     ============================================================ -->
+<section class="section" id="approach">
+  <div class="wrap reveal">
+    <p class="eyebrow">Approach at a glance</p>
+    <h2 class="h2" style="max-width:22ch">From a manufacturing problem to a pharmacology problem.</h2>
+
+    <div class="flow">
+      <div class="flow__item">
+        <svg class="flow__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M19 6h10M20 6v7.5L13.5 33a6 6 0 0 0 5.7 8h9.6a6 6 0 0 0 5.7-8L28 13.5V6"/>
+          <path d="M15.6 27h16.8"/>
+        </svg>
+        <h3>One vial</h3>
+        <p>A ready-to-use vector product, manufactured once and stocked — not built per patient.</p>
+      </div>
+      <div class="flow__item">
+        <svg class="flow__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M6 24h13"/><path d="M29 24h13"/>
+          <circle cx="24" cy="24" r="5"/>
+          <path d="M24 11v4M24 33v4"/>
+        </svg>
+        <h3>One infusion</h3>
+        <p>Administered directly, without apheresis, cell shipment or lymphodepleting pre-conditioning.</p>
+      </div>
+      <div class="flow__item">
+        <svg class="flow__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="9"/>
+          <path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.6 3.6M33.1 33.1l3.6 3.6M36.7 11.3l-3.6 3.6M14.9 33.1l-3.6 3.6"/>
+        </svg>
+        <h3>Engineered in the body</h3>
+        <p>Resting T cells in circulation are transduced <em>in situ</em>, where they already live and function.</p>
+      </div>
+      <div class="flow__item">
+        <svg class="flow__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M7 34c6-14 12-20 20-20"/>
+          <path d="M41 14c-6 14-12 20-20 20"/>
+          <circle cx="27" cy="14" r="3.2"/><circle cx="21" cy="34" r="3.2"/>
+        </svg>
+        <h3>A durable reset</h3>
+        <p>Stable integration is designed to give lasting functional activity from a single administration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     [WIX: Section 5 — Platform] Wash background #EAF5EE. Intro two-column with
+     transparent PNG left, then 3 cards.
+     ============================================================ -->
+<section class="section section--wash" id="platform">
+  <div class="wrap">
+    <div class="grid-2 reveal">
+      <div>
+        <img src="./assets/vector-particle.png" alt="Illustration of an engineered viral vector particle displaying surface-targeting elements on its envelope" style="max-width:min(100%,460px);margin-inline:auto">
+      </div>
+      <div>
+        <p class="eyebrow">Our science</p>
+        <h2 class="h2">Next-generation <em style="font-style:italic">in vivo</em> T-cell engineering.</h2>
+        <p class="lede" style="margin-top:22px">
+          At the core of Envira is a purpose-built <em>in vivo</em> platform, engineered
+          to achieve precise, high-fidelity gene transfer directly in the human body.
+        </p>
+      </div>
+    </div>
+
+    <div class="cards reveal">
+      <article class="card">
+        <span class="card__num">Pillar 01</span>
+        <h3 class="h3">Selective vector engine</h3>
+        <p>
+          Proprietary envelope engineering and surface-targeting elements are designed
+          to bind and transduce resting, non-activated T cells in circulation, with
+          minimal off-target tissue entry. Strict cell-lineage transgene expression is
+          paired with controllable depletion options for clinical safety.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card__num">Pillar 02</span>
+        <h3 class="h3">Dual-targeting construct</h3>
+        <p>
+          To guard against disease escape and support a complete immune reset, our
+          constructs engage two distinct therapeutic pathways at once — addressing both
+          active immune drivers and the long-lived niches that sustain them, with the
+          aim of broader and more durable disease control.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card__num">Pillar 03</span>
+        <h3 class="h3">Persistent integration</h3>
+        <p>
+          Unlike transient expression systems, Envira's delivery platform is built for
+          stable genetic integration into targeted cells — maintaining cellular fitness,
+          expansion and functional durability within the physiological microenvironment.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     [WIX: Section 6 — Pipeline] Table built from a repeater or a stacked
+     container. Stage bar = 12px pill, track #EAF5EE, fill gradient
+     #7BC49E → #A8D8BE.
+     ============================================================ -->
+<section class="section" id="pipeline">
+  <div class="wrap reveal">
+    <p class="eyebrow">Pipeline</p>
+    <h2 class="h2" style="max-width:20ch">A focused path to clinical proof of concept.</h2>
+    <p class="lede" style="margin-top:22px">
+      Our lead programme pairs the <em>in vivo</em> vector platform with a dual-targeting
+      construct, aimed first at a high-incidence autoimmune indication that can serve as a
+      validated foundation for expansion into broader basket markets.
+    </p>
+
+    <div class="pipe">
+      <div class="pipe__head" role="presentation">
+        <div>Programme</div>
+        <div>Indication area</div>
+        <div>Stage</div>
+      </div>
+      <div class="pipe__row">
+        <div class="pipe__prog">
+          ENV-101
+          <small>In vivo dual-targeting CAR — lead programme</small>
+        </div>
+        <div class="pipe__ind">Autoimmune &amp; inflammatory</div>
+        <div class="track">
+          <div class="track__stages" aria-hidden="true">
+            <span>Discovery</span><span>Preclinical</span><span>IIT / IND</span><span>Clinical POC</span>
+          </div>
+          <div class="track__bar" role="img" aria-label="ENV-101 development stage: discovery complete, currently in preclinical development.">
+            <div class="track__fill" style="--to:44%"></div>
+            <div class="track__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards reveal">
+      <article class="card">
+        <span class="card__num">Design</span>
+        <h3 class="h3">Dual-targeting mechanism</h3>
+        <p>Engages distinct pathogenic pathways simultaneously, to address both circulating disease drivers and long-lived tissue niches.</p>
+      </article>
+      <article class="card">
+        <span class="card__num">Safety</span>
+        <h3 class="h3">Lineage-restricted control</h3>
+        <p>Cell-selective targeting and expression, with an integrated safety design that allows controlled depletion of engineered cells.</p>
+      </article>
+      <article class="card">
+        <span class="card__num">Strategy</span>
+        <h3 class="h3">Streamlined clinical path</h3>
+        <p>A high-incidence proof-of-concept study is intended to build a validated foundation for rapid expansion into broad basket markets.</p>
+      </article>
+    </div>
+
+    <p class="pipe__note">
+      ENV-101 is an investigational product candidate. It has not been approved by the
+      FDA, EMA or any other regulatory authority, and its safety and efficacy have not
+      been established.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     [WIX: Section 7 — Company] Two-column; right panel is a dark box
+     #0E1A31 with radius 22.
+     ============================================================ -->
+<section class="section section--wash" id="company">
+  <div class="wrap company reveal">
+    <div>
+      <p class="eyebrow">Company</p>
+      <h2 class="h2">A Volnay Therapeutics company.</h2>
+      <p class="lede" style="margin-top:22px">
+        Envira was founded to take <em>in vivo</em> cell engineering out of the
+        specialist centre and into routine practice — and is built and backed by
+        Volnay Therapeutics.
+      </p>
+      <p>
+        We are advancing our lead programme toward clinical proof of concept with a
+        focused team, an established lentiviral manufacturing route and academic
+        clinical partners.
+      </p>
+    </div>
+    <div class="company__panel">
+      <p class="k">Working with us</p>
+      <p>
+        We are speaking with investors, strategic partners and clinical collaborators
+        who share our conviction that cell therapy&rsquo;s next decade will be defined
+        by access, not just efficacy.
+      </p>
+      <p style="margin-top:22px">
+        <a class="btn btn--primary" href="#contact">Start a conversation</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     [WIX: Section 8 — Contact] Replace this <form> with the native Wix Form
+     widget (Add → Contact & Forms → Contact Form), then restyle to the tokens.
+     ============================================================ -->
+<section class="section" id="contact">
+  <div class="wrap contact reveal">
+    <div class="contact__aside">
+      <p class="eyebrow">Contact us</p>
+      <h2 class="h2">Let&rsquo;s talk.</h2>
+      <p class="lede" style="margin-top:20px">
+        For investment, partnering, scientific collaboration or media enquiries,
+        please get in touch.
+      </p>
+      <p style="margin-top:26px">
+        <span style="font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--text-muted)">Email</span>
+        <!-- PLACEHOLDER: replace with your preferred public address if this changes -->
+        <a class="contact__mail" href="mailto:nmohan@volnaytx.com">nmohan@volnaytx.com</a>
+      </p>
+      <p style="margin-top:26px;font-size:15px;color:var(--text-muted)">
+        Envira · A Volnay Therapeutics Company
+      </p>
+    </div>
+
+    <form id="contactForm" novalidate>
+      <div class="field">
+        <label><span>Name</span>
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+      </div>
+      <div class="field">
+        <label><span>Email</span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+      </div>
+      <div class="field">
+        <label><span>Organisation</span>
+          <input type="text" name="org" autocomplete="organization">
+        </label>
+      </div>
+      <div class="field">
+        <label><span>I&rsquo;m getting in touch about</span>
+          <select name="topic">
+            <option>Investment</option>
+            <option>Partnering &amp; business development</option>
+            <option>Scientific collaboration</option>
+            <option>Media</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+      <div class="field">
+        <label><span>Message</span>
+          <textarea name="message" required></textarea>
+        </label>
+      </div>
+      <button class="btn btn--primary" type="submit">Send message</button>
+      <p class="formnote" id="formnote">
+        This standalone page opens your email client. Once published on Wix, connect
+        the native form widget to deliver submissions to your inbox instead.
+      </p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     [WIX: Footer] Background #0E1A31.
+     ============================================================ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <img src="./assets/envira-logo-white.png" alt="Envira">
+      <nav class="ftr__nav" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#challenge">The Challenge</a>
+        <a href="#platform">Platform</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#company">Company</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="ftr__legal">
+      <p>
+        Envira is a clinical-stage-bound biotechnology company. All product candidates
+        described on this site are investigational and have not been approved for use by
+        the FDA, EMA or any other regulatory authority. Nothing on this site constitutes
+        medical advice, an offer to sell, or a solicitation of an offer to buy any
+        securities.
+      </p>
+      <p>
+        This site contains forward-looking statements regarding our development plans and
+        expectations. Actual results may differ materially. Illustrations are conceptual
+        and not derived from experimental data.
+      </p>
+    </div>
+
+    <div class="ftr__meta">
+      <span>&copy; <span id="yr">2026</span> Envira. All rights reserved.</span>
+      <span>A Volnay Therapeutics Company</span>
+      <!-- PLACEHOLDER: add LinkedIn / registered address / privacy policy links here -->
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- Year --- */
+  var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* --- Sticky header state (drives white → colour logo swap) --- */
+  var hdr = document.getElementById('hdr');
+  function onScroll(){ hdr.classList.toggle('is-stuck', window.scrollY > 24); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* --- Mobile drawer --- */
+  var burger = document.getElementById('burger');
+  burger.addEventListener('click', function(){
+    var open = hdr.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  document.querySelectorAll('#mnav a').forEach(function(a){
+    a.addEventListener('click', function(){
+      hdr.classList.remove('is-open');
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','Open menu');
+    });
+  });
+
+  /* --- Scroll reveal + pipeline bar fill --- */
+  var targets = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function(el){ el.classList.add('is-visible'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px', threshold:0.08});
+    targets.forEach(function(el){ io.observe(el); });
+  }
+
+  /* --- Contact form: no-backend mailto composer so the file works from disk --- */
+  var form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var d = new FormData(form);
+    var get = function(k){ return (d.get(k) || '').toString().trim(); };
+    if (!get('name') || !get('email') || !get('message')) {
+      document.getElementById('formnote').textContent =
+        'Please add your name, email and a short message.';
+      return;
+    }
+    var body = [
+      'Name: '        + get('name'),
+      'Email: '       + get('email'),
+      'Organisation: '+ (get('org') || '—'),
+      'Topic: '       + get('topic'),
+      '',
+      get('message')
+    ].join('\n');
+    window.location.href = 'mailto:nmohan@volnaytx.com'
+      + '?subject=' + encodeURIComponent('Envira enquiry — ' + get('topic'))
+      + '&body='    + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
