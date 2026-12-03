@@ -330,6 +330,9 @@ p:last-child{margin-bottom:0}
   .hero__strip{grid-template-columns:1fr}
   .track__stages{font-size:9.5px;letter-spacing:.04em}
 }
+
+/* Sections hidden for now (not deleted): remove data-hide from an element, or this rule, to show it again. */
+[data-hide]{display:none!important}
 </style>
 </head>
 
@@ -345,11 +348,11 @@ p:last-child{margin-bottom:0}
       <img class="lg-colour" src="./assets/envira-logo.png"       alt="Envira">
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#challenge">The Challenge</a>
-      <a href="#platform">Platform</a>
-      <a href="#pipeline">Pipeline</a>
-      <a href="#company">Company</a>
+      <a data-hide href="#about">About</a>
+      <a data-hide href="#challenge">The Challenge</a>
+      <a data-hide href="#platform">Platform</a>
+      <a data-hide href="#pipeline">Pipeline</a>
+      <a data-hide href="#company">Company</a>
       <a class="btn btn--ghost" href="#contact">Contact us</a>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
@@ -358,11 +361,11 @@ p:last-child{margin-bottom:0}
   </div>
   <div class="mnav" id="mnav">
     <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#challenge">The Challenge</a></li>
-      <li><a href="#platform">Platform</a></li>
-      <li><a href="#pipeline">Pipeline</a></li>
-      <li><a href="#company">Company</a></li>
+      <li data-hide><a data-hide href="#about">About</a></li>
+      <li data-hide><a data-hide href="#challenge">The Challenge</a></li>
+      <li data-hide><a data-hide href="#platform">Platform</a></li>
+      <li data-hide><a data-hide href="#pipeline">Pipeline</a></li>
+      <li data-hide><a data-hide href="#company">Company</a></li>
       <li><a class="btn btn--primary" href="#contact">Contact us</a></li>
     </ul>
   </div>
@@ -385,7 +388,7 @@ p:last-child{margin-bottom:0}
     </p>
     <div class="hero__cta">
       <a class="btn btn--primary" href="#contact">Contact us</a>
-      <a class="btn btn--ghost" href="#platform">Explore the platform</a>
+      <a data-hide class="btn btn--ghost" href="#platform">Explore the platform</a>
     </div>
 
     <div class="hero__strip">
@@ -401,7 +404,7 @@ p:last-child{margin-bottom:0}
      [WIX: Section 2 — About] Two-column: heading left, prose right.
      Background #F4FAF6.
      ============================================================ -->
-<section class="section" id="about">
+<section data-hide class="section" id="about">
   <div class="wrap grid-2 reveal">
     <div>
       <p class="eyebrow">About Envira</p>
@@ -429,7 +432,7 @@ p:last-child{margin-bottom:0}
      [WIX: Section 3 — The Challenge] Dark strip #0E1A31, numbered list with
      1px top borders in #23324F.
      ============================================================ -->
-<section class="section section--dark" id="challenge">
+<section data-hide class="section section--dark" id="challenge">
   <div class="wrap reveal">
     <p class="eyebrow">The challenge</p>
     <h2 class="h2" style="max-width:20ch">Cell therapy works. Getting it to patients does not.</h2>
@@ -475,7 +478,7 @@ p:last-child{margin-bottom:0}
      [WIX: Section 4 — Approach at a glance] 4 equal cards, white fill,
      1px #D9EDE1 border, radius 14, connected by 14×2px #A8D8BE rules.
      ============================================================ -->
-<section class="section" id="approach">
+<section data-hide class="section" id="approach">
   <div class="wrap reveal">
     <p class="eyebrow">Approach at a glance</p>
     <h2 class="h2" style="max-width:22ch">From a manufacturing problem to a pharmacology problem.</h2>
@@ -523,7 +526,7 @@ p:last-child{margin-bottom:0}
      [WIX: Section 5 — Platform] Wash background #EAF5EE. Intro two-column with
      transparent PNG left, then 3 cards.
      ============================================================ -->
-<section class="section section--wash" id="platform">
+<section data-hide class="section section--wash" id="platform">
   <div class="wrap">
     <div class="grid-2 reveal">
       <div>
@@ -578,7 +581,7 @@ p:last-child{margin-bottom:0}
      container. Stage bar = 12px pill, track #EAF5EE, fill gradient
      #7BC49E → #A8D8BE.
      ============================================================ -->
-<section class="section" id="pipeline">
+<section data-hide class="section" id="pipeline">
   <div class="wrap reveal">
     <p class="eyebrow">Pipeline</p>
     <h2 class="h2" style="max-width:20ch">A focused path to clinical proof of concept.</h2>
@@ -642,7 +645,7 @@ p:last-child{margin-bottom:0}
      [WIX: Section 7 — Company] Two-column; right panel is a dark box
      #0E1A31 with radius 22.
      ============================================================ -->
-<section class="section section--wash" id="company">
+<section data-hide class="section section--wash" id="company">
   <div class="wrap company reveal">
     <div>
       <p class="eyebrow">Company</p>
@@ -746,11 +749,11 @@ p:last-child{margin-bottom:0}
     <div class="ftr__top">
       <img src="./assets/envira-logo-white.png" alt="Envira">
       <nav class="ftr__nav" aria-label="Footer">
-        <a href="#about">About</a>
-        <a href="#challenge">The Challenge</a>
-        <a href="#platform">Platform</a>
-        <a href="#pipeline">Pipeline</a>
-        <a href="#company">Company</a>
+        <a data-hide href="#about">About</a>
+        <a data-hide href="#challenge">The Challenge</a>
+        <a data-hide href="#platform">Platform</a>
+        <a data-hide href="#pipeline">Pipeline</a>
+        <a data-hide href="#company">Company</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
